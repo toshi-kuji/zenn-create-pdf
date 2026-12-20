@@ -1,0 +1,189 @@
+name: Daily Publish Zenn Articles
+
+on:
+  schedule:
+    # 毎日 05:00 JST (20:00 UTC)
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "今回公開する記事件数"
+        required: false
+        default: "2"
+        type: string
+      dry_run:
+        description: "PR を作らず対象記事の確認だけ行う"
+        required: false
+        default: false
+        type: boolean
+      ignore_start_date:
+        description: "初回実行日のガードを無視して今すぐ実行する"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-publish-zenn
+  cancel-in-progress: false
+
+jobs:
+  publish-next:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Select oldest unpublished articles and update frontmatter
+        id: select
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BATCH_COUNT: ${{ inputs.count || '2' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          IGNORE_START_DATE: ${{ inputs.ignore_start_date || 'false' }}
+        run: |
+          python3 - <<'PY'
+          import glob, os, re, subprocess, time
+          from datetime import datetime, timezone, timedelta
+
+          JST = timezone(timedelta(hours=9))
+          now_utc = datetime.now(timezone.utc)
+          now_jst = now_utc.astimezone(JST)
+
+          event_name = os.environ.get("EVENT_NAME", "")
+          batch_count = int(os.environ.get("BATCH_COUNT", "2"))
+          dry_run = os.environ.get("DRY_RUN", "false").lower() == "true"
+          ignore_start = os.environ.get("IGNORE_START_DATE", "false").lower() == "true"
+
+          # 初回実行を 2026-12-22 05:00 JST (2026-12-21 20:00 UTC) 以降にするガード
+          # (cron 実行タイミングの揺れを考慮して 19:30 UTC に設定)
+          first_run_after_utc = datetime(2026, 12, 21, 19, 30, tzinfo=timezone.utc)
+          if not ignore_start and now_utc < first_run_after_utc:
+              print(f"Skipping: current UTC {now_utc.isoformat()} is before first scheduled run ({first_run_after_utc.isoformat()}).")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  out.write("has_changes=false\n")
+                  out.write("skip_reason=before_start_date\n")
+              raise SystemExit(0)
+
+          # 直近 24 時間以内の公開上限対策: 前回の自動公開コミットから 24h05m 未満なら最大 45 分待機
+          if event_name == "schedule" and not dry_run:
+              res = subprocess.run(
+                  ["git", "log", "-1", "--format=%ct", "--grep=^Auto-publish next"],
+                  capture_output=True, text=True, check=False
+              )
+              ts_str = res.stdout.strip()
+              if ts_str.isdigit():
+                  last_ts = int(ts_str)
+                  min_gap = 24 * 3600 + 5 * 60
+                  elapsed = time.time() - last_ts
+                  wait_sec = min_gap - elapsed
+                  if 0 < wait_sec <= 45 * 60:
+                      print(f"Waiting {int(wait_sec)}s to stay safely past Zenn's rolling 24h window...")
+                      time.sleep(wait_sec)
+                  elif wait_sec > 45 * 60:
+                      print(f"Skipping: last auto-publish was only {int(elapsed)}s ago (need {min_gap}s).")
+                      with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                          out.write("has_changes=false\n")
+                          out.write("skip_reason=cooldown\n")
+                      raise SystemExit(0)
+
+          # published: false の記事を published_at の古い順に取得
+          candidates = []
+          for fp in sorted(glob.glob("articles/*.md")):
+              txt = open(fp, encoding="utf-8").read()
+              m_fm = re.match(r"^---\n(.*?)\n---\n", txt, re.S)
+              if not m_fm:
+                  continue
+              fm = m_fm.group(1)
+              m_pub = re.search(r"^published:\s*(true|false)\s*$", fm, re.M)
+              if not m_pub or m_pub.group(1) != "false":
+                  continue
+              m_pa = re.search(r'^published_at:\s*"?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})"?\s*$', fm, re.M)
+              if not m_pa:
+                  continue
+              dt_jst = datetime.strptime(m_pa.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=JST)
+              if dt_jst >= now_jst:
+                  continue
+              m_title = re.search(r'^title:\s*"(.*)"\s*$', fm, re.M)
+              title = m_title.group(1) if m_title else os.path.basename(fp)
+              candidates.append((dt_jst, m_pa.group(1), fp, title))
+
+          candidates.sort(key=lambda x: x[0])
+          picked = candidates[:batch_count]
+
+          if not picked:
+              print("All past-dated articles are already published.")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  out.write("has_changes=false\n")
+                  out.write("skip_reason=none_left\n")
+              raise SystemExit(0)
+
+          print(f"Remaining unpublished: {len(candidates)}, picked: {len(picked)}")
+          lines = []
+          for _, pa, fp, title in picked:
+              print(f"  - {pa} JST | {fp} | {title}")
+              lines.append(f"- `{pa}` JST — `{fp}` ({title})")
+              if not dry_run:
+                  txt = open(fp, encoding="utf-8").read()
+                  new_txt, n = re.subn(
+                      r"^published:\s*false\s*$",
+                      "published: true",
+                      txt,
+                      count=1,
+                      flags=re.M,
+                  )
+                  assert n == 1, f"Failed to update published flag in {fp}"
+                  open(fp, "w", encoding="utf-8").write(new_txt)
+
+          date_jst = now_jst.strftime("%Y-%m-%d")
+          slugs_summary = ", ".join(os.path.splitext(os.path.basename(fp))[0] for _, _, fp, _ in picked)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"has_changes={'false' if dry_run else 'true'}\n")
+              out.write(f"date_jst={date_jst}\n")
+              out.write(f"picked_count={len(picked)}\n")
+              out.write(f"remaining_after={len(candidates) - len(picked)}\n")
+              out.write(f"slugs_summary={slugs_summary}\n")
+
+          with open("/tmp/pr_body.md", "w", encoding="utf-8") as f:
+              f.write("## 概要\n\n")
+              f.write(f"定期スケジュールにより、未公開の古い記事から {len(picked)} 本を `published: true` に変更しました。\n\n")
+              f.write("## 今回公開した記事\n\n")
+              f.write("\n".join(lines) + "\n\n")
+              f.write(f"残りの未公開記事: {len(candidates) - len(picked)} 本\n")
+          PY
+
+      - name: Create PR and auto-merge
+        if: steps.select.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATE_JST: ${{ steps.select.outputs.date_jst }}
+          PICKED_COUNT: ${{ steps.select.outputs.picked_count }}
+          SLUGS_SUMMARY: ${{ steps.select.outputs.slugs_summary }}
+        run: |
+          BRANCH="auto-publish/${DATE_JST}-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -b "${BRANCH}"
+          git add articles/
+          git commit -m "Auto-publish next ${PICKED_COUNT} articles (${DATE_JST})"
+          git push -u origin "${BRANCH}"
+
+          PR_URL=$(gh pr create \
+            --base main \
+            --head "${BRANCH}" \
+            --title "Auto-publish ${PICKED_COUNT} articles (${DATE_JST}): ${SLUGS_SUMMARY}" \
+            --body-file /tmp/pr_body.md)
+
+          echo "Created PR: ${PR_URL}"
+          git checkout main
+          gh pr merge "${PR_URL}" --merge --delete-branch
+          echo "Merged PR: ${PR_URL}"
