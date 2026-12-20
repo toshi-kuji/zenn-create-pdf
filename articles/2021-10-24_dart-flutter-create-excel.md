@@ -11,17 +11,19 @@ published_at: "2021-10-24 23:04"
 # wayback_url: https://web.archive.org/web/20260116122717id_/https://zenn.dev/inari_sushio/articles/5e87bfdcda338e
 ---
 
-![エクセルの写真](/images/0d588097b00ecbbfb43c98e1.jpg)
-
-*photo from [Unsplash/@impelling](https://unsplash.com/@impelling)*
-
 :::message
 **2026年12月（Flutter 3.50 / Dart 3.14 時点）更新**
+
+本記事は **2021年10月** に公開した記事を、**2026年12月（Flutter 3.50 / Dart 3.14 時点）** にアップデートしたものです（スクリーンショットや一部表現は公開当時のままです）。
 
 - 元記事で使用していた `excel`（`4.0.6`）は 2024年8月以降更新が止まっているため、API 互換のドロップイン後継（Pure Dart・MIT・Pub Points `160/160`）である **[`excel_plus`](https://pub.dev/packages/excel_plus)（`^2.29.4`）** へ差し替えました。
 - `excel` 3.x→4.x 由来の破壊的変更に合わせ、セル値は `sealed class CellValue`（`TextCellValue` / `IntCellValue` / `DoubleCellValue` など）、色指定は `ExcelColor`（`ExcelColor.red` 等）を使用します。
 - `path_provider` は `^2.1.7`、UI 側は `package:material_ui/material_ui.dart` / `super.key` に更新しています。
 :::
+
+![エクセルの写真](/images/0d588097b00ecbbfb43c98e1.jpg)
+
+*photo from [Unsplash/@impelling](https://unsplash.com/@impelling)*
 
 [excel_plus ライブラリ](https://pub.dev/packages/excel_plus)（旧 `excel` のドロップイン後継・Web/Wasm 対応のピュア Dart パッケージ）と [path_provider ライブラリ](https://pub.dev/packages/path_provider) を使用してエクセルファイルを生成・保存する方法です。
 

@@ -14,7 +14,9 @@ published_at: "2021-03-31 14:54"
 :::message
 **2026年12月（Flutter 3.50 / Dart 3.14 時点）更新**
 
-本記事は Flutter デスクトップが Beta スナップショットだった 2021年当時の内容を、現行仕様に合わせて更新しています。**Windows は Flutter 2.10、macOS・Linux は Flutter 3.0 以降 Stable で正式サポート済み**であり、現在は `flutter config --enable-*-desktop` やチャンネル切り替えなしで標準利用できます。また Flutter 3.47 以降、デスクトップでも **Impeller** がデフォルトのレンダラーです。
+本記事は **2021年3月** に公開した記事を、**2026年12月（Flutter 3.50 / Dart 3.14 時点）** にアップデートしたものです（スクリーンショットや一部表現は公開当時のままです）。
+
+公開当時は Beta スナップショットでしたが、**Windows は Flutter 2.10、macOS・Linux は Flutter 3.0 以降 Stable で正式サポート済み**であり、現在は `flutter config --enable-*-desktop` やチャンネル切り替えなしで標準利用できます。また Flutter 3.47 以降、デスクトップでも **Impeller** がデフォルトのレンダラーです。
 :::
 
 https://docs.flutter.dev/platform-integration/desktop
