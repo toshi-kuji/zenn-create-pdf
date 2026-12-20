@@ -3,7 +3,7 @@ title: "【Flutter】付箋型のTodoアプリを作ってみた - Animation / I
 emoji: "❤️"
 type: "tech"
 topics: ["flutter", "dart"]
-published: false
+published: true
 published_at: "2021-08-14 18:23"
 # original_url: https://zenn.dev/inari_sushio/articles/9874164f04f89b
 # updated_at: 2021-09-07T09:26:28.020+09:00

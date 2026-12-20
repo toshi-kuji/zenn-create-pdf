@@ -3,7 +3,7 @@ title: "【Flutter】Curveのチートシートアプリを作ってみた - Exp
 emoji: "🎬"
 type: "tech"
 topics: ["flutter", "dart", "animation"]
-published: false
+published: true
 published_at: "2021-08-02 04:43"
 # original_url: https://zenn.dev/inari_sushio/articles/620b436122cd03
 # updated_at: 2021-08-10T12:35:33.121+09:00
