@@ -15,17 +15,24 @@ published: true
 
 *photo from [Unsplash/@impelling](https://unsplash.com/@impelling)*
 
-[excelライブラリ](https://pub.dev/packages/excel/versions/2.0.0-null-safety-3)と[path_providerライブラリ](https://pub.dev/packages/path_provider)を使用してエクセルファイルを生成、保存する方法です。
+:::message
+**2026年12月（Flutter 3.50 / Dart 3.14 時点）更新**
 
-![エクセルファイルの生成](../images/19067fb43dd13058827fb3a3.gif)
+- `excel` **4.x**（最新 `4.0.6`）では大きな破壊的変更があり、セル値は生文字列ではなく `sealed class CellValue`（`TextCellValue` / `IntCellValue` / `DoubleCellValue` など）になり、色指定も `String` ではなく `ExcelColor`（`ExcelColor.red` 等）を使用します。
+- `path_provider` は `^2.1.7`、UI 側は `package:material_ui/material_ui.dart` / `super.key` に更新しています。
+- なお、より高速・多機能なメンテナンス継続フォークとして [`excel_plus`](https://pub.dev/packages/excel_plus) や [`excel_community`](https://pub.dev/packages/excel_community) も登場しています。
+:::
+
+[excelライブラリ](https://pub.dev/packages/excel)と[path_providerライブラリ](https://pub.dev/packages/path_provider)を使用してエクセルファイルを生成、保存する方法です。
+
+![](../images/19067fb43dd13058827fb3a3.gif)
 
 *エクセルファイルの生成*
 
 （使用バージョン）
 
-excel: ^2.0.0-null-safety-3
-
-path_provider: ^2.0.5
+- `excel`: ^4.0.6
+- `path_provider`: ^2.1.7
 
 # ピュアDart （Macのみ検証）
 
@@ -36,18 +43,18 @@ import 'package:excel/excel.dart';
 
 void main() {
   // OSのユーザー名を入れる
-  const user = 'user'; 
+  const user = 'user';
   const fileName = 'test';
   // Macの場合
   const path = '/Users/$user/Desktop/$fileName.xlsx';
 
   // 1.
-  final Excel excel = Excel.createExcel();
-  final Sheet sheet1 = excel['Sheet1'];
-  final Data cell = sheet1.cell(
+  final excel = Excel.createExcel();
+  final sheet1 = excel['Sheet1'];
+  final cell = sheet1.cell(
     CellIndex.indexByColumnRow(columnIndex: 0, rowIndex: 0),
   );
-  cell.value = 'アイウエオ';
+  cell.value = TextCellValue('アイウエオ');
 
   // 2.
   final List<int>? bytes = excel.encode();
@@ -61,44 +68,51 @@ void main() {
 
 ### 1. エクセルオブジェクトの生成とセルデータの設定
 
-**Excel.createExcel()** でExcelオブジェクトを生成します。
+**`Excel.createExcel()`** で `Excel` オブジェクトを生成します。
 
-Excelオブジェクトは **[ ] オペレーター** が定義されており、シート名の文字列を指定することでSheetオブジェクトを取得できます。
+`Excel` オブジェクトは **`[]` オペレーター** が定義されており、シート名の文字列を指定することで `Sheet` オブジェクトを取得できます。
 
-Sheetオブジェクトの **cellメソッド** はDataオブジェクトを返します。
+`Sheet` オブジェクトの **`cell` メソッド** は `Data` オブジェクトを返します。
 
-Dataオブジェクトはセルの値、スタイル、セルの種類（文字、数字、日付など）、番地などの情報をプロパティとして持ちます。
+`Data` オブジェクトはセルの値（`excel` 4.x では `CellValue` のサブクラス：`TextCellValue` / `IntCellValue` / `DoubleCellValue` / `BoolCellValue` / `DateCellValue` / `DateTimeCellValue` / `TimeCellValue` / `FormulaCellValue`）、スタイル、番地などをプロパティとして持ちます。
 
 ### 2. エクセルオブジェクトのデータ化とファイル生成
 
-**Excel().encode()** でエクセルオブジェクトを dart:io の File に書き込める形式（バイト配列）に変換します。
+**`excel.encode()`** で `Excel` オブジェクトを `dart:io` の `File` に書き込める形式（バイト配列）に変換します。
 
-**File().createSync()**　でファイル生成、
+**`File().createSync()`** でファイル生成、
 
-**File().writeAsBytesSync()** でファイルにデータを書き込みます。
+**`File().writeAsBytesSync()`** でファイルにデータを書き込みます。
 
-createSyncのrecursiveがtrueの場合はディレクトリが存在しない場合に生成します。
+`createSync` の `recursive` が `true` の場合はディレクトリが存在しない場合に生成します。
 
 # Flutter （Web, iOS, macOS, Androidのエミュレーターで検証）
 
 ```dart
-class MyHomePage extends StatelessWidget {
-  const MyHomePage({Key? key}) : super(key: key);
+import 'dart:io';
 
-  void _create() async {
-    final Excel excel = Excel.createExcel();
-    final Sheet sheet1 = excel['Sheet1'];
-    final CellStyle cellStyle = CellStyle(
+import 'package:excel/excel.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
+
+class MyHomePage extends StatelessWidget {
+  const MyHomePage({super.key});
+
+  Future<void> _create() async {
+    final excel = Excel.createExcel();
+    final sheet1 = excel['Sheet1'];
+    final cellStyle = CellStyle(
       bold: true,
       underline: Underline.Double,
       fontSize: 100,
-      fontColorHex: '#FF0000',
-      backgroundColorHex: '#FFFF00',
+      fontColorHex: ExcelColor.red,
+      backgroundColorHex: ExcelColor.yellow,
     );
 
-    final Data cell = sheet1.cell(CellIndex.indexByString('A1'));
+    final cell = sheet1.cell(CellIndex.indexByString('A1'));
     cell.cellStyle = cellStyle;
-    cell.value = 'あいうえお';
+    cell.value = TextCellValue('あいうえお');
 
     const fileName = 'test.xlsx';
     // 1. Flutter Web
@@ -116,6 +130,8 @@ class MyHomePage extends StatelessWidget {
       } else if (defaultTargetPlatform == TargetPlatform.macOS) {
         // 4. macOS
         path = (await getDownloadsDirectory())?.path;
+      } else {
+        path = null;
       }
       if (path != null) {
         File('$path/$fileName')
@@ -130,8 +146,8 @@ class MyHomePage extends StatelessWidget {
     return Scaffold(
       body: Center(
         child: ElevatedButton(
-          child: const Text('create'),
           onPressed: _create,
+          child: const Text('create'),
         ),
       ),
     );
@@ -141,53 +157,53 @@ class MyHomePage extends StatelessWidget {
 
 ### 1. Webの場合
 
-**Excel().save()** を実行することで生成したデータをダウンロードします。Webだけに対応させる場合は以降の処理は必要ないです。
+**`excel.save(fileName: fileName)`** を実行することで生成したデータをダウンロードします。Webだけに対応させる場合は以降の処理は必要ないです。
 
-Web以外でも対応させる場合は、ファイル保存の処理に使うためにsaveメソッドが返すバイト配列を変数に保存しておきます。
+Web以外でも対応させる場合は、ファイル保存の処理に使うために `save` メソッドが返すバイト配列を変数に保存しておきます。
 
-### 2. Androidの場合 （APIレベル30と31で検証）
+### 2. Androidの場合
 
-ここではpath_providerを使わずに、ファイルアプリの **「ダウンロード」フォルダ** へのパスを直接指定しています。このフォルダにファイルを保存する場合は特別な設定は必要ないようです。
+ここでは `path_provider` を使わずに、ファイルアプリの **「ダウンロード」フォルダ** へのパスを直接指定しています（実運用や Android 11+ の Scoped Storage 制約を考慮する場合は `MediaStore` や共有シート（`share_plus` 等）、ファイル保存ダイアログの利用も検討してください）。
 
-path_providerの getExternalStorageDirectory() を使っても良かったのですが、階層が深くなってユーザー目線的に不便かなと思いこのようにしています。
+`path_provider` の `getExternalStorageDirectory()` を使っても良かったのですが、階層が深くなってユーザー目線的に不便かなと思いこのようにしています。
 
-### 3. iOSの場合 （14.5で検証）
+### 3. iOSの場合
 
-path_providerの **getApplicationDocumentsDirectory()** を使用。「ファイル」アプリからこのドキュメントフォルダへアクセスするには Info.plist で次のように指定する必要があります（[参考](https://developer.apple.com/documentation/bundleresources/information_property_list/uisupportsdocumentbrowser)）。
+`path_provider` の **`getApplicationDocumentsDirectory()`** を使用。「ファイル」アプリからこのドキュメントフォルダへアクセスするには `Info.plist` で次のように指定する必要があります（[参考](https://developer.apple.com/documentation/bundleresources/information_property_list/uisupportsdocumentbrowser)）。
 
-```dart:iOS > Runner 内の Info.plist
+```xml:ios/Runner/Info.plist
 <plist version="1.0">
 <dict>
-//（省略）
-	<key>UISupportsDocumentBrowser</key>
-	<true/>
+  <!-- （省略） -->
+  <key>UISupportsDocumentBrowser</key>
+  <true/>
 </dict>
 </plist>
 ```
 
-![ファイルアプリ](../images/8d64a003036749108a353f41.png)
+![](../images/8d64a003036749108a353f41.png)
 
 *ファイルアプリ*
 
-### 4. macOSの場合 （Big Surで検証）
+### 4. macOSの場合
 
-path_providerの **getDownloadsDirectory()** を使用。entitlementsファイルを次のように指定して、書き込み許可を与える必要があります（[参考](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_files_downloads_read-write)）。
+`path_provider` の **`getDownloadsDirectory()`** を使用。entitlements ファイルを次のように指定して、書き込み許可を与える必要があります（[参考](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_files_downloads_read-write)）。
 
-```dart:macOS > Runner 内の entitlementsファイル
+```xml:macos/Runner/*.entitlements
 <plist version="1.0">
 <dict>
-//（省略）
-	<key>com.apple.security.files.downloads.read-write</key>
-	<true/>
+  <!-- （省略） -->
+  <key>com.apple.security.files.downloads.read-write</key>
+  <true/>
 </dict>
 </plist>
 ```
 
-Flutterで作成するmacOSアプリはデフォルトでサンドボックス化されているとのことで、アプリ自身が読み書きできるフォルダは制限されているようです。
+Flutter で作成する macOS アプリはデフォルトでサンドボックス化されているため、アプリ自身が読み書きできるフォルダは制限されています。
 
 （参考）
 
-https://flutter.dev/desktop#entitlements-and-the-app-sandbox
+https://docs.flutter.dev/platform-integration/macos/building
 
 https://developer.apple.com/documentation/security/app_sandbox
 

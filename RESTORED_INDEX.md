@@ -3,6 +3,12 @@
 Wayback Machine のアーカイブから復元した Zenn 記事・スクラップ一覧です。
 （元アカウント: `https://zenn.dev/inari_sushio` / GitHub: `@toshi-kuji`）
 
+:::message
+**2026年12月更新（Flutter 3.50 / Dart 3.14 基準）**
+
+各技術記事のコード・パッケージバージョン・非推奨 API を Flutter 3.50 / Dart 3.14（`package:material_ui/material_ui.dart` / `super.key` / Material 3 等）に合わせて更新済みです。歴史的リリースまとめ・エッセイ・行動規範訳はアーカイブ注記のみ付与し、`enja-switcher`（2026年 Swift/macOS）はそのまま保持しています。復元直後のオリジナル版は Git コミット `62cb343`（ブランチ `restore-zenn-articles`）に残っています。
+:::
+
 - 復元した公開記事: **25** 件
 - 過去に非公開化・削除されていた記事: **1** 件（`published: false`）
 - 復元したスクラップ: **2** 件
