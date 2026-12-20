@@ -11,6 +11,14 @@ published_at: "2021-12-09 12:22"
 # wayback_url: https://web.archive.org/web/20251210120604id_/https://zenn.dev/inari_sushio/articles/746ad8a0470594
 ---
 
+:::message
+**2026年12月（Flutter 3.50 / Dart 3.14 時点）更新**
+
+本記事は **2021年12月** に公開した記事を、**2026年12月（Flutter 3.50 / Dart 3.14 時点）** にアップデートしたものです（スクリーンショットや一部表現は公開当時のままです）。
+
+公開当時は移行期だった `RawKeyboard` / `RawKeyEvent` / `RawKeyboardListener` / `Focus.onKey` は正式に **deprecated** となり、現在は **`HardwareKeyboard` / `KeyEvent` / `KeyboardListener` / `Focus.onKeyEvent`** の系統へ完全移行しています（Flutter 3.19 以降、`ShortcutActivator` 等も `KeyEvent` ベースに統一済み）。
+:::
+
 🎄 この記事は2021年 [Flutterアドベントカレンダー](https://qiita.com/advent-calendar/2021/flutter) 12月8日分の記事です 🎅
 
 ![Photo by Wilhelm Gunkel on Unsplash](/images/17e0655c002a-20211208.png)
@@ -32,12 +40,6 @@ Flutterにはキーボード入力イベントを処理するAPIが複数混在�
 # 周辺知識まとめ
 
 本題に入る前に前提となる知識を軽くおさらいします。
-
-:::message
-**2026年12月（Flutter 3.50 / Dart 3.14 時点）更新**
-
-公開当時は移行期だった `RawKeyboard` / `RawKeyEvent` / `RawKeyboardListener` / `Focus.onKey` は正式に **deprecated** となり、現在は **`HardwareKeyboard` / `KeyEvent` / `KeyboardListener` / `Focus.onKeyEvent`** の系統へ完全移行しています（Flutter 3.19 以降、`ShortcutActivator` 等も `KeyEvent` ベースに統一済み）。
-:::
 
 ### ◆キー入力イベントを処理するAPIの系統
 

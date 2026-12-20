@@ -11,12 +11,10 @@ published_at: "2021-09-12 14:58"
 # wayback_url: https://web.archive.org/web/20260511115409id_/https://zenn.dev/inari_sushio/articles/0f4c606c8340ee
 ---
 
-VSCodeでFlutterの開発をする際に時間節約になる公式機能や設定をまとめました（サードパーティの拡張以外です。またFlutterに特有のものでないものもあります）。
-
-他におすすめがあればコメントで教えてください。
-
 :::message
 **2026年12月（Flutter 3.50 / Dart 3.14 時点）更新**
+
+本記事は **2021年9月** に公開した記事を、**2026年12月（Flutter 3.50 / Dart 3.14 時点）** にアップデートしたものです（スクリーンショットや一部表現は公開当時のままです）。
 
 - サンプルコードの import を `package:material_ui/material_ui.dart`（`material_ui: ^1.14.0`）、コンストラクタを `super.key` に更新しています。
 - Riverpod 向け `ConsumerWidget` スニペットは `flutter_riverpod: ^3.5.0`（3.x）に対応しています。
@@ -24,6 +22,10 @@ VSCodeでFlutterの開発をする際に時間節約になる公式機能や設�
 - `dart.useLsp` は現在デフォルトで常時有効のため設定不要です（`dart.renameFilesWithClasses` のみで動作します）。
 - Flutter 3.47 以降、**Flutter Widget Previews** が Stable になっています。
 :::
+
+VSCodeでFlutterの開発をする際に時間節約になる公式機能や設定をまとめました（サードパーティの拡張以外です。またFlutterに特有のものでないものもあります）。
+
+他におすすめがあればコメントで教えてください。
 
 :::message
 2022/7/4 追記

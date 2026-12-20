@@ -11,6 +11,18 @@ published_at: "2021-11-25 15:45"
 # wayback_url: https://web.archive.org/web/20250815205838id_/https://zenn.dev/inari_sushio/articles/3336ac12141840
 ---
 
+:::message
+**2026年12月（Flutter 3.50 / Dart 3.14 時点）更新**
+
+本記事は **2021年11月** に公開した記事を、**2026年12月（Flutter 3.50 / Dart 3.14 時点）** にアップデートしたものです（スクリーンショットや一部表現は公開当時のままです）。
+
+- 使用パッケージを最新版（`pdf: ^3.14.0` / `printing: ^6.0.0` / `material_ui: ^1.14.0`）および `super.key` 構文に更新しています。
+- **`printing` 6.0.0** は公式で `flutter/material.dart` から **`material_ui`（`^1.13.0` 以降）へ移行済み** です（最小要件: Flutter `>=3.47.0` / Dart `>=3.13.0`、依存: `pdf: ^3.13.0`、`web: ^1.0.0`）。そのため `MaterialUiCompatibilityBridge` を挟まず `package:material_ui/material_ui.dart` とそのまま併用できます。
+- Web で独自にダウンロード処理を実装する場合、Flutter 3.50 では `dart:html` が正式に非推奨化されているため、`package:web`（`^1.1.2`）+ `dart:js_interop` を使用してください。
+- macOS では `macos/Runner/*.entitlements` に `com.apple.security.print` が必要です。iOS の依存解決は Swift Package Manager に対応済みです（`printing` 5.15.0 以降）。
+- `pdf` **3.14.0** では `PdfColor` アルファの装飾/枠線反映、CMYK 変換修正、ToUnicode CMap 準拠修正、高速化等が入っています（`Document` / `Page` / `MultiPage` の基本 API は互換）。
+:::
+
 ![PDFを作成、保存、プレビューする](/images/53608b84e010-20211124.png)
 
 # はじめに
@@ -38,16 +50,6 @@ https://github.com/toshi-kuji/zenn-articles/tree/main/zenn-create-pdf
 ![サンプル動作イメージ](/images/b86a531f0e6e-20211124.gif)
 
 *サンプル動作イメージ*
-
-:::message
-**2026年12月（Flutter 3.50 / Dart 3.14 時点）更新**
-
-- 使用パッケージを最新版（`pdf: ^3.14.0` / `printing: ^6.0.0` / `material_ui: ^1.14.0`）および `super.key` 構文に更新しています。
-- **`printing` 6.0.0** は公式で `flutter/material.dart` から **`material_ui`（`^1.13.0` 以降）へ移行済み** です（最小要件: Flutter `>=3.47.0` / Dart `>=3.13.0`、依存: `pdf: ^3.13.0`、`web: ^1.0.0`）。そのため `MaterialUiCompatibilityBridge` を挟まず `package:material_ui/material_ui.dart` とそのまま併用できます。
-- Web で独自にダウンロード処理を実装する場合、Flutter 3.50 では `dart:html` が正式に非推奨化されているため、`package:web`（`^1.1.2`）+ `dart:js_interop` を使用してください。
-- macOS では `macos/Runner/*.entitlements` に `com.apple.security.print` が必要です。iOS の依存解決は Swift Package Manager に対応済みです（`printing` 5.15.0 以降）。
-- `pdf` **3.14.0** では `PdfColor` アルファの装飾/枠線反映、CMYK 変換修正、ToUnicode CMap 準拠修正、高速化等が入っています（`Document` / `Page` / `MultiPage` の基本 API は互換）。
-:::
 
 （主に使用したライブラリ）
 

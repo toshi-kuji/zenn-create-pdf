@@ -14,7 +14,9 @@ published_at: "2021-10-05 00:05"
 :::message
 **2026年12月（Flutter 3.50 / Dart 3.14 時点）更新**
 
-本記事は Flutter 2.5 時点の新 API を調査した記事ですが、その後の破壊的変更（`MaterialState` → `WidgetState`、`textTheme.headline5` → `headlineSmall`、`ThemeData.errorColor` → `colorScheme.error`、`package:flutter/material.dart` → `package:material_ui/material_ui.dart` / `material_ui: ^1.14.0`）に合わせてコード例を更新しています。
+本記事は **2021年10月** に公開した記事を、**2026年12月（Flutter 3.50 / Dart 3.14 時点）** にアップデートしたものです（スクリーンショットや一部表現は公開当時のままです）。
+
+公開当時は Flutter 2.5 時点の新 API を調査した記事ですが、その後の破壊的変更（`MaterialState` → `WidgetState`、`textTheme.headline5` → `headlineSmall`、`ThemeData.errorColor` → `colorScheme.error`、`package:flutter/material.dart` → `package:material_ui/material_ui.dart` / `material_ui: ^1.14.0`）に合わせてコード例を更新しています。
 :::
 
 ![Dashatar生成画像](/images/107f227ae7bd52f0c8be8462.png)
