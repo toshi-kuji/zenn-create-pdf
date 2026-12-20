@@ -3,7 +3,7 @@ title: "StableチャンネルのままFlutterデスクトップを利用する"
 emoji: "🖥️"
 type: "tech"
 topics: ["flutter"]
-published: false
+published: true
 published_at: "2021-03-31 14:54"
 # original_url: https://zenn.dev/inari_sushio/articles/27f89816536be0
 # updated_at: 2021-08-31T18:52:23.557+09:00

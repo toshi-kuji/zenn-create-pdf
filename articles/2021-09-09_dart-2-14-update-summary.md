@@ -3,7 +3,7 @@ title: "Dart 2.14 🎯 忙しい人のためのアップデートまとめ (21/9
 emoji: "🎯"
 type: "tech"
 topics: ["flutter", "dart"]
-published: false
+published: true
 published_at: "2021-09-09 04:58"
 # original_url: https://zenn.dev/inari_sushio/articles/6e8993cb466be7
 # updated_at: 2021-09-12T11:22:22.818+09:00
