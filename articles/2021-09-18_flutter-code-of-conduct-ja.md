@@ -3,9 +3,9 @@ title: "【Flutter】公式 コミュニティ行動規範（Code of conduct）�
 emoji: "📜"
 type: "idea"
 topics: ["flutter", "dart"]
-published: true
+published: false
+published_at: "2021-09-18 14:31"
 # original_url: https://zenn.dev/inari_sushio/articles/41ef142072524a
-# published_at: 2021-09-18T14:31:01.052+09:00
 # updated_at: 2021-09-18T14:31:01.052+09:00
 # liked_count_snapshot: 6
 # wayback_url: https://web.archive.org/web/20260215223940id_/https://zenn.dev/inari_sushio/articles/41ef142072524a
@@ -29,7 +29,7 @@ published: true
 
 [Dart公式 - Code of conduct](https://dart.dev/code-of-conduct)
 
-![Flutterロゴ](../images/11e54a3bc5611b5f806ec5d1.png)
+![Flutterロゴ](/images/11e54a3bc5611b5f806ec5d1.png)
 
 # 開発者コミュニティの行動規範
 
@@ -67,7 +67,7 @@ Flutterコミュニティ内であなたが歓迎されていないと思うよ�
 
 もし質問に対する答えを見つけたら、最初に目にした場所にドキュメントとして残してください。次に同じ疑問を抱いた人がこれで答えを見つけやすくなります。
 
-![1/10000](../images/c8add3093e18472255a6e9f7.png)
+![1/10000](/images/c8add3093e18472255a6e9f7.png)
 
 ソース：[xkcd, 2012年5月](https://xkcd.com/1053/)
 

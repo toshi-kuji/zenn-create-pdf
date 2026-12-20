@@ -3,15 +3,15 @@ title: "FlutterでPDFを作成、保存、プレビューする"
 emoji: "📕"
 type: "tech"
 topics: ["flutter", "dart"]
-published: true
+published: false
+published_at: "2021-11-25 15:45"
 # original_url: https://zenn.dev/inari_sushio/articles/3336ac12141840
-# published_at: 2021-11-25T15:45:47.761+09:00
 # updated_at: 2021-11-25T16:13:46.422+09:00
 # liked_count_snapshot: 52
 # wayback_url: https://web.archive.org/web/20250815205838id_/https://zenn.dev/inari_sushio/articles/3336ac12141840
 ---
 
-![PDFを作成、保存、プレビューする](../images/53608b84e010-20211124.png)
+![PDFを作成、保存、プレビューする](/images/53608b84e010-20211124.png)
 
 # はじめに
 
@@ -35,7 +35,7 @@ https://pub.dev/packages/printing
 
 https://github.com/toshi-kuji/zenn-articles/tree/main/zenn-create-pdf
 
-![サンプル動作イメージ](../images/b86a531f0e6e-20211124.gif)
+![サンプル動作イメージ](/images/b86a531f0e6e-20211124.gif)
 
 *サンプル動作イメージ*
 
@@ -250,7 +250,7 @@ class PdfCreator {
 
 このメソッドで作成したDocumentオブジェクトを save() してPDFとしてデータをDLもしくは作成するとこのような見た目になります。
 
-![こころ 夏目漱石](../images/f169be40f13e-20211125.png)
+![こころ 夏目漱石](/images/f169be40f13e-20211125.png)
 
 *こころ 夏目漱石*
 
@@ -347,7 +347,7 @@ build内で使用している [Header](https://pub.dev/documentation/pdf/latest/
 ここで設定したMultiPageの見た目はこんな感じになります。
 
 :::details 「こころ」PDFの本文ページ
-![「こころ」本文](../images/ad92ceff6e11-20211125.png)
+![「こころ」本文](/images/ad92ceff6e11-20211125.png)
 
 *「こころ」本文*
 :::
@@ -428,7 +428,7 @@ class PreviewPage extends StatelessWidget {
 
 これでPDFを生成、プレビュー表示、保存（については興味がある方はgithubをご参照ください）する機能をFlutterで作ることができました。
 
-![サンプル動作イメージ](../images/b86a531f0e6e-20211124.gif)
+![サンプル動作イメージ](/images/b86a531f0e6e-20211124.gif)
 
 *サンプル動作イメージ*
 

@@ -3,9 +3,9 @@ title: "【Flutter】付箋型のTodoアプリを作ってみた - Animation / I
 emoji: "❤️"
 type: "tech"
 topics: ["flutter", "dart"]
-published: true
+published: false
+published_at: "2021-08-14 18:23"
 # original_url: https://zenn.dev/inari_sushio/articles/9874164f04f89b
-# published_at: 2021-08-14T18:23:51.619+09:00
 # updated_at: 2021-09-07T09:26:28.020+09:00
 # liked_count_snapshot: 7
 # wayback_url: https://web.archive.org/web/20250815002606id_/https://zenn.dev/inari_sushio/articles/9874164f04f89b
@@ -20,7 +20,7 @@ published: true
 
 付箋型のTodo(メモ)アプリを作ってみました。
 
-![完成イメージ](../images/ff1cdd1764dee58112e56eba.gif)
+![完成イメージ](/images/ff1cdd1764dee58112e56eba.gif)
 
 *完成イメージ*
 
@@ -43,7 +43,7 @@ https://dartpad.dev/?null_safety=true&id=ae1e5e566e9e557fdca929d542a17ec3
 
 こちらの「いらすとや」の画像素材を使わせてもらいました。
 
-![吹き出し](../images/3c595f7fb9647a0a066ab2cf.png)
+![吹き出し](/images/3c595f7fb9647a0a066ab2cf.png)
 
 # モデルを考える
 
@@ -94,7 +94,7 @@ idはTodoを識別するのにユニークな値を振ってあげる必要が�
 
 immutableなクラスなので、copyWithメソッドを準備。
 
-![Dart Data Class Generator](../images/d016f9c9160761bf28e8a347.png)
+![Dart Data Class Generator](/images/d016f9c9160761bf28e8a347.png)
 
 https://marketplace.visualstudio.com/items?itemName=BendixMa.dart-data-class-generator
 
@@ -442,13 +442,13 @@ forward()により、アニメーションが発動。その後に続くthen()�
 
 なぜこのようなことをするのかというと、、生成時と同じCurveを削除時にも使用すると以下のように違和感があり、曲線が逆のCurveを利用する必要があったためです。
 
-![then(()=>setState())追加前](../images/9ff4d0f1ac03f157bfa3b6ea.gif)
+![then(()=>setState())追加前](/images/9ff4d0f1ac03f157bfa3b6ea.gif)
 
 *then(()=>setState())追加前*
 
 *Curves.bounceIn → Curves.bounceIn*
 
-![then(()=>setState())追加後](../images/68353ce64960168a76685ddc.gif)
+![then(()=>setState())追加後](/images/68353ce64960168a76685ddc.gif)
 
 *then(()=>setState())追加後*
 

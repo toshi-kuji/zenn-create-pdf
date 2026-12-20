@@ -3,9 +3,9 @@ title: "Flutter Web (CanvasKit) で日本語や絵文字の描画問題を回避
 emoji: "💩"
 type: "tech"
 topics: ["flutter"]
-published: true
+published: false
+published_at: "2021-05-05 15:36"
 # original_url: https://zenn.dev/inari_sushio/articles/ce9b3fb220fa15
-# published_at: 2021-05-05T15:36:38.739+09:00
 # updated_at: 2021-08-31T18:58:42.224+09:00
 # liked_count_snapshot: 28
 # wayback_url: https://web.archive.org/web/20231129063435id_/https://zenn.dev/inari_sushio/articles/ce9b3fb220fa15
@@ -29,11 +29,11 @@ https://github.com/flutter/flutter/issues/60037
 
 （例）
 
-![](../images/zprujo7iyyofmzprclc7rg7osmg9)
+![](/images/zprujo7iyyofmzprclc7rg7osmg9.png)
 
 ↓ 数秒後...
 
-![](../images/v4l41iog4ytzd33cugy3l85mynp8)
+![](/images/v4l41iog4ytzd33cugy3l85mynp8.png)
 
 現在の Flutter Web では HTML レンダラーによる回避は利用できないため、CanvasKit / Wasm 環境でも安定して日本語・絵文字を描画できる方法を紹介します。
 
@@ -102,7 +102,7 @@ const Text(
 
 描画直後にきちんと表示されることがわかるように `Future.delayed()` で `Text` の読み込みを遅らせています（画像は公開当時の検証結果）。
 
-![](../images/ecv63hjw6jilposofujauh2rti5m)
+![](/images/ecv63hjw6jilposofujauh2rti5m.gif)
 
 *CanvasKitでの日本語と絵文字の描画*
 

@@ -3,9 +3,9 @@ title: "【Flutter】VSCodeでの開発が便利👍になる機能、設定ま�
 emoji: "🥰"
 type: "tech"
 topics: ["flutter", "dart"]
-published: true
+published: false
+published_at: "2021-09-12 14:58"
 # original_url: https://zenn.dev/inari_sushio/articles/0f4c606c8340ee
-# published_at: 2021-09-12T14:58:51.877+09:00
 # updated_at: 2022-06-04T18:43:45.419+09:00
 # liked_count_snapshot: 161
 # wayback_url: https://web.archive.org/web/20260511115409id_/https://zenn.dev/inari_sushio/articles/0f4c606c8340ee
@@ -37,7 +37,7 @@ Android Studio/IntelliJ ではおなじみのエディタ上に表示される�
 
 コード構造を把握しやすくするための拡張は色々ありますが、この表示が個人的には一番わかりやすいです。
 
-![](../images/d9985373e021b82b10ad3ca9.png)
+![](/images/d9985373e021b82b10ad3ca9.png)
 
 *ツリー構造のガイド*
 
@@ -63,7 +63,7 @@ Android Studio/IntelliJ ではおなじみのエディタ上に表示される�
 - **`dart.previewFlutterUiGuidesCustomTracking`** も併せて `true` にすることで描画の遅延を防ぐことができます。
 - この表示によってクロージングラベル（下記画像）が不要になる人もいるかと思います。クロージングラベルを非表示にするには **`dart.closingLabels`** を `false` にします。
 
-![](../images/5e70e34164e4be7eaa158f07.png)
+![](/images/5e70e34164e4be7eaa158f07.png)
 
 *クロージングラベル*
 
@@ -71,7 +71,7 @@ Android Studio/IntelliJ ではおなじみのエディタ上に表示される�
 
 自分の使い方や癖に合ったカスタムができるので、一度設定してしまえばかなりの時間節約になると思います。
 
-![](../images/04576b85ac720d4d4564f162.gif)
+![](/images/04576b85ac720d4d4564f162.gif)
 
 *カスタムSnippet / ファイル名からクラスを自動生成*
 
@@ -235,7 +235,7 @@ VS Code 標準の高パフォーマンスな括弧色分け機能です（現在
 }
 ```
 
-![括弧の色分けと補助線追加](../images/435a05e9312e-20211122.png)
+![括弧の色分けと補助線追加](/images/435a05e9312e-20211122.png)
 
 *括弧の色分けと補助線追加*
 
@@ -243,7 +243,7 @@ VS Code 標準の高パフォーマンスな括弧色分け機能です（現在
 
 「Dart: Add Dependency」と「Dart: Add Dev Dependency」コマンドです。
 
-![依存パッケージの追加](../images/38578941710fde052ca1360e.gif)
+![依存パッケージの追加](/images/38578941710fde052ca1360e.gif)
 
 *依存パッケージの追加*
 

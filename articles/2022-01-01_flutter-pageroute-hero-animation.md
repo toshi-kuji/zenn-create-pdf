@@ -3,9 +3,9 @@ title: "【Flutter】Routeの正体 ~ PageRouteとHeroアニメーション"
 emoji: "🦸‍♂️"
 type: "tech"
 topics: ["flutter", "dart"]
-published: true
+published: false
+published_at: "2022-01-01 21:55"
 # original_url: https://zenn.dev/inari_sushio/articles/98a094b4faa6cc
-# published_at: 2022-01-01T21:55:17.043+09:00
 # updated_at: 2022-01-02T16:08:33.126+09:00
 # liked_count_snapshot: 53
 # wayback_url: https://web.archive.org/web/20260412091626id_/https://zenn.dev/inari_sushio/articles/98a094b4faa6cc
@@ -18,7 +18,7 @@ published: true
 - 記事内で省略している Material import を行う場合は、`package:flutter/material.dart`（3.50 で非推奨）ではなく **`package:material_ui/material_ui.dart`**（`material_ui: ^1.14.0`）を使用してください。
 :::
 
-![Routeを理解する ~ PageRouteとHeroアニメーション](../images/7576edcdfe34-20211230.png)
+![Routeを理解する ~ PageRouteとHeroアニメーション](/images/7576edcdfe34-20211230.png)
 
 *スーパーマン by いらすとや*
 
@@ -57,7 +57,7 @@ published: true
 
 [Hero](https://api.flutter.dev/flutter/widgets/Hero-class.html) ウィジェットはご存じでしょうか。
 
-![Hero ウィジェット動作例](../images/fb7b66fb0cab-20211230.gif)
+![Hero ウィジェット動作例](/images/fb7b66fb0cab-20211230.gif)
 
 *Hero ウィジェット動作例*
 
@@ -73,7 +73,7 @@ published: true
 
 # Route（ルート）全体像
 
-![Route（ルート）全体像](../images/0b109c41d1d6-20211230.png)
+![Route（ルート）全体像](/images/0b109c41d1d6-20211230.png)
 
 - *枠が**点線**の四角は抽象クラス*
 - *枠が**実線**の四角は具象クラス*
@@ -168,7 +168,7 @@ published: true
 
 また、このクラスから **`buildPage()`**: Widget メソッドが規定されており、このメソッドを元に「モーダルバリア」とは別の「**モーダルスコープ**（modal scope）」と呼ばれる `OverlayEntry`（もしくはウィジェット）が生成される。
 
-![モーダルスコープとモーダルバリア](../images/9e3677b42128-20220101.png)
+![モーダルスコープとモーダルバリア](/images/9e3677b42128-20220101.png)
 
 *ユーザーアクションをシャットダウンするために内部では [IgnorePointer](https://api.flutter.dev/flutter/widgets/IgnorePointer-class.html) ウィジェットが使われている*
 
@@ -305,7 +305,7 @@ class CustomPopup extends StatelessWidget {
 }
 ```
 
-![Hero とポップアップの組み合わせ 完成例](../images/a12c8b1a4c69-20220101.gif)
+![Hero とポップアップの組み合わせ 完成例](/images/a12c8b1a4c69-20220101.gif)
 
 *Hero とポップアップの組み合わせ 完成例*
 

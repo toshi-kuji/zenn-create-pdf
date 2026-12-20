@@ -3,9 +3,9 @@ title: "Flutter 2.5 💙 忙しい人のためのアップデートまとめ (21
 emoji: "💙"
 type: "tech"
 topics: ["flutter", "dart"]
-published: true
+published: false
+published_at: "2021-09-10 18:44"
 # original_url: https://zenn.dev/inari_sushio/articles/f55cebe855d919
-# published_at: 2021-09-10T18:44:30.134+09:00
 # updated_at: 2021-09-29T18:49:59.336+09:00
 # liked_count_snapshot: 7
 # wayback_url: https://web.archive.org/web/20251011194559id_/https://zenn.dev/inari_sushio/articles/f55cebe855d919
