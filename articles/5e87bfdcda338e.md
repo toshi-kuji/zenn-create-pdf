@@ -33,13 +33,14 @@ published: true
 
 - `excel_plus`: ^2.29.4
 - `path_provider`: ^2.1.7
+- `material_ui`: ^1.14.0
 
 ```terminal
 # ピュア Dart の場合
 dart pub add excel_plus
 
 # Flutter の場合
-flutter pub add excel_plus path_provider
+flutter pub add excel_plus path_provider material_ui
 ```
 
 # ピュアDart （Macのみ検証）
@@ -226,8 +227,8 @@ https://developer.apple.com/documentation/security/app_sandbox
 
 その他の選択肢としては以下もあります。
 
-- [`excel_community`](https://pub.dev/packages/excel_community)（Pure Dart のコミュニティフォーク）
-- [`syncfusion_flutter_xlsio`](https://pub.dev/packages/syncfusion_flutter_xlsio)（Flutter 専用・多機能。Syncfusion 社の商用/コミュニティライセンス条件あり）
+- [`excel_community`](https://pub.dev/packages/excel_community)（`^2.6.2` / Pure Dart のコミュニティフォーク）
+- [`syncfusion_flutter_xlsio`](https://pub.dev/packages/syncfusion_flutter_xlsio)（`^36.1.28` / Flutter 専用・多機能。Syncfusion 社の商用/コミュニティライセンス条件あり）
 
 https://pub.dev/packages/syncfusion_flutter_xlsio
 
