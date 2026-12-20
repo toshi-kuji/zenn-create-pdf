@@ -15,39 +15,54 @@ published: true
 
 *photo from [Unsplash/@impelling](https://unsplash.com/@impelling)*
 
-[excelライブラリ](https://pub.dev/packages/excel/versions/2.0.0-null-safety-3)と[path_providerライブラリ](https://pub.dev/packages/path_provider)を使用してエクセルファイルを生成、保存する方法です。
+:::message
+**2026年12月（Flutter 3.50 / Dart 3.14 時点）更新**
 
-![エクセルファイルの生成](../images/19067fb43dd13058827fb3a3.gif)
+- 元記事で使用していた `excel`（`4.0.6`）は 2024年8月以降更新が止まっているため、API 互換のドロップイン後継（Pure Dart・MIT・Pub Points `160/160`）である **[`excel_plus`](https://pub.dev/packages/excel_plus)（`^2.29.4`）** へ差し替えました。
+- `excel` 3.x→4.x 由来の破壊的変更に合わせ、セル値は `sealed class CellValue`（`TextCellValue` / `IntCellValue` / `DoubleCellValue` など）、色指定は `ExcelColor`（`ExcelColor.red` 等）を使用します。
+- `path_provider` は `^2.1.7`、UI 側は `package:material_ui/material_ui.dart` / `super.key` に更新しています。
+:::
 
-*エクセルファイルの生成*
+[excel_plus ライブラリ](https://pub.dev/packages/excel_plus)（旧 `excel` のドロップイン後継・Web/Wasm 対応のピュア Dart パッケージ）と [path_provider ライブラリ](https://pub.dev/packages/path_provider) を使用してエクセルファイルを生成・保存する方法です。
+
+![](../images/19067fb43dd13058827fb3a3.gif)
+
+*エクセルファイルの生成（画像は公開当時の `excel` での動作イメージ）*
 
 （使用バージョン）
 
-excel: ^2.0.0-null-safety-3
+- `excel_plus`: ^2.29.4
+- `path_provider`: ^2.1.7
 
-path_provider: ^2.0.5
+```terminal
+# ピュア Dart の場合
+dart pub add excel_plus
+
+# Flutter の場合
+flutter pub add excel_plus path_provider
+```
 
 # ピュアDart （Macのみ検証）
 
 ```dart
 import 'dart:io';
 
-import 'package:excel/excel.dart';
+import 'package:excel_plus/excel_plus.dart';
 
 void main() {
   // OSのユーザー名を入れる
-  const user = 'user'; 
+  const user = 'user';
   const fileName = 'test';
   // Macの場合
   const path = '/Users/$user/Desktop/$fileName.xlsx';
 
   // 1.
-  final Excel excel = Excel.createExcel();
-  final Sheet sheet1 = excel['Sheet1'];
-  final Data cell = sheet1.cell(
+  final excel = Excel.createExcel();
+  final sheet1 = excel['Sheet1'];
+  final cell = sheet1.cell(
     CellIndex.indexByColumnRow(columnIndex: 0, rowIndex: 0),
   );
-  cell.value = 'アイウエオ';
+  cell.value = TextCellValue('アイウエオ');
 
   // 2.
   final List<int>? bytes = excel.encode();
@@ -61,44 +76,54 @@ void main() {
 
 ### 1. エクセルオブジェクトの生成とセルデータの設定
 
-**Excel.createExcel()** でExcelオブジェクトを生成します。
+**`Excel.createExcel()`** で `Excel` オブジェクトを生成します。
 
-Excelオブジェクトは **[ ] オペレーター** が定義されており、シート名の文字列を指定することでSheetオブジェクトを取得できます。
+`Excel` オブジェクトは **`[]` オペレーター** が定義されており、シート名の文字列を指定することで `Sheet` オブジェクトを取得できます。
 
-Sheetオブジェクトの **cellメソッド** はDataオブジェクトを返します。
+`Sheet` オブジェクトの **`cell` メソッド** は `Data` オブジェクトを返します（`sheet1.updateCell(cellIndex, TextCellValue(...), cellStyle: ...)` で値とスタイルをまとめて指定することも可能です）。
 
-Dataオブジェクトはセルの値、スタイル、セルの種類（文字、数字、日付など）、番地などの情報をプロパティとして持ちます。
+`Data` オブジェクトはセルの値（`CellValue` のサブクラス：`TextCellValue` / `IntCellValue` / `DoubleCellValue` / `BoolCellValue` / `DateCellValue` / `DateTimeCellValue` / `TimeCellValue` / `FormulaCellValue`）、スタイル、番地などをプロパティとして持ちます。
 
 ### 2. エクセルオブジェクトのデータ化とファイル生成
 
-**Excel().encode()** でエクセルオブジェクトを dart:io の File に書き込める形式（バイト配列）に変換します。
+**`excel.encode()`** で `Excel` オブジェクトを `dart:io` の `File` に書き込める形式（バイト配列）に変換します。
 
-**File().createSync()**　でファイル生成、
+**`File().createSync()`** でファイル生成、**`File().writeAsBytesSync()`** でファイルにデータを書き込みます。`createSync` の `recursive` が `true` の場合はディレクトリが存在しない場合に生成します。
 
-**File().writeAsBytesSync()** でファイルにデータを書き込みます。
+:::message
+`excel_plus` では、大きなブック向けに以下のような方法も用意されています。
 
-createSyncのrecursiveがtrueの場合はディレクトリが存在しない場合に生成します。
+- **`excel.encodeToStream(sink.add)`**: メモリに全体を溜め込まずに `IOSink` 等へ直接ストリーミング書き出し
+- **`await excel.encodeAsync()`**: バックグラウンド Isolate でエンコード（Flutter アプリで UI ブロックを回避。Web ではメインスレッドへフォールバック）
+:::
 
 # Flutter （Web, iOS, macOS, Androidのエミュレーターで検証）
 
 ```dart
-class MyHomePage extends StatelessWidget {
-  const MyHomePage({Key? key}) : super(key: key);
+import 'dart:io';
 
-  void _create() async {
-    final Excel excel = Excel.createExcel();
-    final Sheet sheet1 = excel['Sheet1'];
-    final CellStyle cellStyle = CellStyle(
+import 'package:excel_plus/excel_plus.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
+
+class MyHomePage extends StatelessWidget {
+  const MyHomePage({super.key});
+
+  Future<void> _create() async {
+    final excel = Excel.createExcel();
+    final sheet1 = excel['Sheet1'];
+    final cellStyle = CellStyle(
       bold: true,
       underline: Underline.Double,
       fontSize: 100,
-      fontColorHex: '#FF0000',
-      backgroundColorHex: '#FFFF00',
+      fontColorHex: ExcelColor.red,
+      backgroundColorHex: ExcelColor.yellow,
     );
 
-    final Data cell = sheet1.cell(CellIndex.indexByString('A1'));
+    final cell = sheet1.cell(CellIndex.indexByString('A1'));
     cell.cellStyle = cellStyle;
-    cell.value = 'あいうえお';
+    cell.value = TextCellValue('あいうえお');
 
     const fileName = 'test.xlsx';
     // 1. Flutter Web
@@ -116,6 +141,8 @@ class MyHomePage extends StatelessWidget {
       } else if (defaultTargetPlatform == TargetPlatform.macOS) {
         // 4. macOS
         path = (await getDownloadsDirectory())?.path;
+      } else {
+        path = null;
       }
       if (path != null) {
         File('$path/$fileName')
@@ -130,8 +157,8 @@ class MyHomePage extends StatelessWidget {
     return Scaffold(
       body: Center(
         child: ElevatedButton(
-          child: const Text('create'),
           onPressed: _create,
+          child: const Text('create'),
         ),
       ),
     );
@@ -141,62 +168,67 @@ class MyHomePage extends StatelessWidget {
 
 ### 1. Webの場合
 
-**Excel().save()** を実行することで生成したデータをダウンロードします。Webだけに対応させる場合は以降の処理は必要ないです。
+**`excel.save(fileName: fileName)`** を実行することで生成したデータをダウンロードします。Webだけに対応させる場合は以降の処理は必要ないです。
 
-Web以外でも対応させる場合は、ファイル保存の処理に使うためにsaveメソッドが返すバイト配列を変数に保存しておきます。
+Web以外でも対応させる場合は、ファイル保存の処理に使うために `save` メソッドが返すバイト配列を変数に保存しておきます。
 
-### 2. Androidの場合 （APIレベル30と31で検証）
+### 2. Androidの場合
 
-ここではpath_providerを使わずに、ファイルアプリの **「ダウンロード」フォルダ** へのパスを直接指定しています。このフォルダにファイルを保存する場合は特別な設定は必要ないようです。
+ここでは `path_provider` を使わずに、ファイルアプリの **「ダウンロード」フォルダ** へのパスを直接指定しています（実運用や Android 11+ の Scoped Storage 制約を考慮する場合は `MediaStore` や共有シート（`share_plus` 等）、ファイル保存ダイアログの利用も検討してください）。
 
-path_providerの getExternalStorageDirectory() を使っても良かったのですが、階層が深くなってユーザー目線的に不便かなと思いこのようにしています。
+`path_provider` の `getExternalStorageDirectory()` を使っても良かったのですが、階層が深くなってユーザー目線的に不便かなと思いこのようにしています。
 
-### 3. iOSの場合 （14.5で検証）
+### 3. iOSの場合
 
-path_providerの **getApplicationDocumentsDirectory()** を使用。「ファイル」アプリからこのドキュメントフォルダへアクセスするには Info.plist で次のように指定する必要があります（[参考](https://developer.apple.com/documentation/bundleresources/information_property_list/uisupportsdocumentbrowser)）。
+`path_provider` の **`getApplicationDocumentsDirectory()`** を使用。「ファイル」アプリからこのドキュメントフォルダへアクセスするには `Info.plist` で次のように指定する必要があります（[参考](https://developer.apple.com/documentation/bundleresources/information_property_list/uisupportsdocumentbrowser)）。
 
-```dart:iOS > Runner 内の Info.plist
+```xml:ios/Runner/Info.plist
 <plist version="1.0">
 <dict>
-//（省略）
-	<key>UISupportsDocumentBrowser</key>
-	<true/>
+  <!-- （省略） -->
+  <key>UISupportsDocumentBrowser</key>
+  <true/>
 </dict>
 </plist>
 ```
 
-![ファイルアプリ](../images/8d64a003036749108a353f41.png)
+![](../images/8d64a003036749108a353f41.png)
 
 *ファイルアプリ*
 
-### 4. macOSの場合 （Big Surで検証）
+### 4. macOSの場合
 
-path_providerの **getDownloadsDirectory()** を使用。entitlementsファイルを次のように指定して、書き込み許可を与える必要があります（[参考](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_files_downloads_read-write)）。
+`path_provider` の **`getDownloadsDirectory()`** を使用。entitlements ファイルを次のように指定して、書き込み許可を与える必要があります（[参考](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_files_downloads_read-write)）。
 
-```dart:macOS > Runner 内の entitlementsファイル
+```xml:macos/Runner/*.entitlements
 <plist version="1.0">
 <dict>
-//（省略）
-	<key>com.apple.security.files.downloads.read-write</key>
-	<true/>
+  <!-- （省略） -->
+  <key>com.apple.security.files.downloads.read-write</key>
+  <true/>
 </dict>
 </plist>
 ```
 
-Flutterで作成するmacOSアプリはデフォルトでサンドボックス化されているとのことで、アプリ自身が読み書きできるフォルダは制限されているようです。
+Flutter で作成する macOS アプリはデフォルトでサンドボックス化されているため、アプリ自身が読み書きできるフォルダは制限されています。
 
 （参考）
 
-https://flutter.dev/desktop#entitlements-and-the-app-sandbox
+https://docs.flutter.dev/platform-integration/macos/building
 
 https://developer.apple.com/documentation/security/app_sandbox
 
 # 最後に
 
-Flutterにおけるエクセルファイル関連のライブラリはこちらも人気です。
+なお、旧 [`excel`](https://pub.dev/packages/excel) パッケージ（`4.0.6`）から **`excel_plus`** への移行は、基本的に `import 'package:excel/excel.dart';` を `import 'package:excel_plus/excel_plus.dart';` に置き換えるだけで動作します（ただし `archive` / `xml` の依存メジャーバージョンが衝突するため、同一プロジェクト内で併用はできません）。
+
+数式の再計算、グラフ、ピボットテーブル、条件付き書式、CSV / JSON 変換、レガシー `.xls` 読み込みなどの詳細は [excel_plus 公式ドキュメント](https://excel-plus.web.app) を参照してください。
+
+その他の選択肢としては以下もあります。
+
+- [`excel_community`](https://pub.dev/packages/excel_community)（Pure Dart のコミュニティフォーク）
+- [`syncfusion_flutter_xlsio`](https://pub.dev/packages/syncfusion_flutter_xlsio)（Flutter 専用・多機能。Syncfusion 社の商用/コミュニティライセンス条件あり）
 
 https://pub.dev/packages/syncfusion_flutter_xlsio
 
-excelライブラリより高機能みたいなのですが、ピュアDartでは使えないみたいなので今回は使用しませんでした。
-
-syncfusion_flutter_xlsio を使うにはSyncfusion社のコミュニティライセンスが必要みたいです（一定規模の開発でのライセンス取得は無料）が、ライブラリの使用にあたりライセンスキーの入力などは[必要ありません](https://www.syncfusion.com/forums/162585/where-to-place-licence-key-in-flutter-project)。
+`syncfusion_flutter_xlsio` はピュア Dart では使えないため本記事では扱っていませんが、Flutter 専用で充実したサポート・機能を求める場合は有力な選択肢です。
