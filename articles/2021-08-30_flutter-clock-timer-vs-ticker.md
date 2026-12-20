@@ -3,9 +3,9 @@ title: "【Flutter】デジタル＆アナログ時計を作ってみる - Timer
 emoji: "⏰"
 type: "tech"
 topics: ["flutter", "dart"]
-published: true
+published: false
+published_at: "2021-08-30 05:00"
 # original_url: https://zenn.dev/inari_sushio/articles/e598f6f55c15f2
-# published_at: 2021-08-30T05:00:02.412+09:00
 # updated_at: 2021-09-07T09:27:33.151+09:00
 # liked_count_snapshot: 23
 # wayback_url: https://web.archive.org/web/20260118141629id_/https://zenn.dev/inari_sushio/articles/e598f6f55c15f2
@@ -22,7 +22,7 @@ published: true
 
 Flutterで時計を作る場合、大きく分けて Timer.periodic を使う方法と Ticker を使う方法があるかと思います。今回は両アプローチを比較検討する時計を作ってみました。
 
-![デジタル＆アナログ時計](../images/c82c020cc68b6f3ba9017181.gif)
+![デジタル＆アナログ時計](/images/c82c020cc68b6f3ba9017181.gif)
 
 *デジタル＆アナログ時計*
 
@@ -44,7 +44,7 @@ TickerのTickはチクタク（tick-tack）と時計が時を刻むイメージ�
 
 アプリ全体を図解するとこのような感じです。
 
-![全体の図解](../images/c16fc638d4a8499be1df97a3.jpg)
+![全体の図解](/images/c16fc638d4a8499be1df97a3.jpg)
 
 *全体の図解*
 
@@ -149,11 +149,11 @@ createTicker()はSingleTickerProviderStateMixinのメソッドです。
 
 2.で数字一桁単位で横幅の固定が必要なのは、そうしないと**時分秒ms**を含めた全体の横幅が時間ごとに変わってしまうからです（等幅フォントでない限り、数字ごとに横幅が異なる）。
 
-![横幅固定前](../images/df2ea9f7e82304c4ed1e8809.gif)
+![横幅固定前](/images/df2ea9f7e82304c4ed1e8809.gif)
 
 *❌ なんか揺れてる 😭*
 
-![横幅固定後](../images/fd74f9c5cbc5d586cf3125d0.gif)
+![横幅固定後](/images/fd74f9c5cbc5d586cf3125d0.gif)
 
 *🙆‍ スッキリ 😄*
 
@@ -549,21 +549,21 @@ class ClockMarker extends StatelessWidget {
 
 注意点として、この場合は回転の基準点がマーカーの中央にあるため、秒針のときとは異なり回転を済ませてから位置をずらす必要があります。順序が逆だとこのようになってしまいます。
 
-![translateからのrotateZ](../images/26df44099f1b091a97a110e3.png)
+![translateからのrotateZ](/images/26df44099f1b091a97a110e3.png)
 
 *❌ translateからのrotateZ 😭*
 
-![rotateZからのtranslate](../images/18836bbfb6b6984b345a01c9.png)
+![rotateZからのtranslate](/images/18836bbfb6b6984b345a01c9.png)
 
 *🙆‍♂️ rotateZからのtranslate 😄*
 
 また変形の基準点も、秒針のときはAlignment.bottomCenterでしたが、ここではAlignment.centerとなります。
 
-![translateからのrotateZ & bottomCenter](../images/7fb018f0e431909d63b407c9.png)
+![translateからのrotateZ & bottomCenter](/images/7fb018f0e431909d63b407c9.png)
 
 *❌ bottomCenter & translateからのrotateZ 😭*
 
-![rotateZからのtranslate & bottomCenter](../images/bab7c03898d83fcf0c475f85.png)
+![rotateZからのtranslate & bottomCenter](/images/bab7c03898d83fcf0c475f85.png)
 
 *❌ bottomCenter & rotateZからのtranslate 😭*
 
@@ -581,13 +581,13 @@ class ClockMarker extends StatelessWidget {
               child: Text( // 省略
 ```
 
-![回転を相殺しない場合](../images/99fe530a823e483c62d70daf.png)
+![回転を相殺しない場合](/images/99fe530a823e483c62d70daf.png)
 
 *❌ 回転を相殺しない場合 😭*
 
 またtransformAlignmentとともにalignmentもAlignment.centerにします。数字や桁数によって横幅が異なるため、Containerの中で中央に寄せないと円がずれてしまいます。
 
-![alignmentを指定しない場合](../images/71ffc28ebd0c8658beafa5c7.png)
+![alignmentを指定しない場合](/images/71ffc28ebd0c8658beafa5c7.png)
 
 *❌ alignmentを指定しない場合、微妙に左にズレる 😭*
 
@@ -597,7 +597,7 @@ class ClockMarker extends StatelessWidget {
 
 全体の図解を再掲します。
 
-![全体の図解](../images/c16fc638d4a8499be1df97a3.jpg)
+![全体の図解](/images/c16fc638d4a8499be1df97a3.jpg)
 
 *全体の図解*
 

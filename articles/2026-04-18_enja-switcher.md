@@ -3,15 +3,15 @@ title: "Claude CodeでmacOSアプリを週末に作ったときのメモ（入�
 emoji: "🐕"
 type: "tech"
 topics: ["ai", "swift", "個人開発", "macos", "claudecode"]
-published: true
+published: false
+published_at: "2026-04-18 20:25"
 # original_url: https://zenn.dev/inari_sushio/articles/enja-switcher
-# published_at: 2026-04-18T20:25:20.436+09:00
 # updated_at: 2026-04-18T20:24:46.063+09:00
 # liked_count_snapshot: 2
 # wayback_url: https://web.archive.org/web/20260502210604id_/https://zenn.dev/inari_sushio/articles/enja-switcher
 ---
 
-![](../images/6650e1be94c2-20260418.jpg)
+![](/images/6650e1be94c2-20260418.jpg)
 
 # はじめに
 

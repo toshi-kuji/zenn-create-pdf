@@ -3,9 +3,9 @@ title: "【Flutter】図解とサンプルでわかる連続アニメーショ�
 emoji: "🐬"
 type: "tech"
 topics: ["flutter", "dart"]
-published: true
+published: false
+published_at: "2021-09-15 17:47"
 # original_url: https://zenn.dev/inari_sushio/articles/98b1ee55aadd12
-# published_at: 2021-09-15T17:47:13.792+09:00
 # updated_at: 2021-10-03T23:13:49.006+09:00
 # liked_count_snapshot: 36
 # wayback_url: https://web.archive.org/web/20260215104830id_/https://zenn.dev/inari_sushio/articles/98b1ee55aadd12
@@ -18,11 +18,11 @@ published: true
 - 記事内で省略している Material import を行う場合は、`package:flutter/material.dart`（3.50 で非推奨）ではなく **`package:material_ui/material_ui.dart`**（`material_ui: ^1.14.0`）を使用してください。
 :::
 
-![扉絵](../images/7ddd6ee9289e3979324cf03b.png)
+![扉絵](/images/7ddd6ee9289e3979324cf03b.png)
 
 Tweenにシークエンス（シーンの連続体）の概念を導入したTweenSequenceの解説です。TweenSequenceを活用してアニメーションを自在にコントロールしましょう！
 
-![TweenSuquenceによるアニメーション例](../images/3fecce4ef79ac0d118302c38.gif)
+![TweenSuquenceによるアニメーション例](/images/3fecce4ef79ac0d118302c38.gif)
 
 *TweenSuquenceによるアニメーション例*
 
@@ -54,7 +54,7 @@ Tweenにはさまざまな種類があります。
 
 たとえば **Tween<double>(begin: 0.0, end: 100.0)** をAnimationControllerとともに使用してアニメーションさせた場合は、Curveの要素を加えない限り、次のような値の変遷をたどります。
 
-![Tweenの値の変遷](../images/d7362888d6e3ba4a39795e7d.png)
+![Tweenの値の変遷](/images/d7362888d6e3ba4a39795e7d.png)
 
 *Tweenの値の変遷*
 
@@ -111,7 +111,7 @@ weightはExpandedなどで使われるflexプロパティと同じく「比率�
 
 上記コード例で言えば、Durationを10秒に設定したアニメーションだとして、そのうち半分の5秒で一つ目のTweenが0から25に変化し、二つ目が25から100に変化するということになります。
 
-![TweenSequenceの例](../images/3aef9b0770faa3acc5a9f997.png)
+![TweenSequenceの例](/images/3aef9b0770faa3acc5a9f997.png)
 
 *TweenSequenceの例*
 
@@ -206,7 +206,7 @@ final tween = TweenSequence<Alignment>([
 
 上記インスタンスを図にすると以下のようになります。
 
-![シークエンスの図解](../images/de8aae772e1e5f3630cbef12.png)
+![シークエンスの図解](/images/de8aae772e1e5f3630cbef12.png)
 
 *シークエンスの図解*
 
@@ -223,7 +223,7 @@ Tween(begin: Alignment.center, end: const Alignment(-1.0, 0.0))
 
 イメージを図解するとこのような感じです。それぞれの線分がTweenSequenceItemを表していると考えてください。
 
-![Curve要素を加える](../images/83173156a6d1d23176c73e55.png)
+![Curve要素を加える](/images/83173156a6d1d23176c73e55.png)
 
 *Curve要素を加える / ※あくまでもイメージです😅*
 
@@ -362,15 +362,15 @@ AnimationStatusListenerがlistenしている[AnimationStatus enum](https://api.f
 
 本サンプルではcompletedの状態のときにLogoStatus enumをreversible（逆再生の準備ができた状態）、dismissedの状態のときにLogoStatus enumをforwadable（再生の準備ができた状態）、それ以外はanimating（再生中なのでボタン操作を受け付けない）とします。
 
-![reversibleな状態](../images/468f3b5503f8693266d8f6fa.png)
+![reversibleな状態](/images/468f3b5503f8693266d8f6fa.png)
 
 *reversibleな状態*
 
-![forwadableな状態](../images/5c4d6a7ed86348d2d5998c9a.png)
+![forwadableな状態](/images/5c4d6a7ed86348d2d5998c9a.png)
 
 *forwadableな状態*
 
-![animatingな状態](../images/a94e4672edb98054b6431f7c.png)
+![animatingな状態](/images/a94e4672edb98054b6431f7c.png)
 
 *animatingな状態*
 
@@ -384,11 +384,11 @@ AnimationStatusListenerがlistenしている[AnimationStatus enum](https://api.f
 
 一部のCurveではそのまま逆再生すると違和感があるためです。反転させることで自然に見えます。
 
-![flippedしない場合](../images/aeabaf1a4c03b50192351093.gif)
+![flippedしない場合](/images/aeabaf1a4c03b50192351093.gif)
 
 *flippedしない場合*
 
-![flippedした場合](../images/08bfca70961c25bdee81fa51.gif)
+![flippedした場合](/images/08bfca70961c25bdee81fa51.gif)
 
 *flippedした場合*
 

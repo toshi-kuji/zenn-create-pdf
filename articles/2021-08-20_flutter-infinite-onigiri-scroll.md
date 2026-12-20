@@ -3,9 +3,9 @@ title: "【Flutter】無限おにぎりスクロール 時間差スライドア�
 emoji: "🍙"
 type: "tech"
 topics: ["flutter", "dart"]
-published: true
+published: false
+published_at: "2021-08-20 17:20"
 # original_url: https://zenn.dev/inari_sushio/articles/4e228c29d792ab
-# published_at: 2021-08-20T17:20:39.789+09:00
 # updated_at: 2021-09-22T10:01:33.998+09:00
 # liked_count_snapshot: 15
 # wayback_url: https://web.archive.org/web/20260216073531id_/https://zenn.dev/inari_sushio/articles/4e228c29d792ab
@@ -24,7 +24,7 @@ published: true
 
 スクロールする度にランダムに選ばれたおにぎりが時間差でスライドインします。半分お遊び半分学びで特に実用性を目指したものではありません。。笑
 
-![](../images/c6d3bdb760c2b6d10bd05172.gif)
+![](/images/c6d3bdb760c2b6d10bd05172.gif)
 
 👇 完成コード（実行可）
 
@@ -90,7 +90,7 @@ Staggered Animationとは時間差で発動するアニメーションのこと�
 
 イメージとしてはこの図のような感じです。
 
-![](../images/90f4ab90e91a3d6c95e9508f.png)
+![](/images/90f4ab90e91a3d6c95e9508f.png)
 
 ## カスタムのAnimatedWidgetを作る
 
@@ -275,7 +275,7 @@ ListenableであるValueNotifierに、トータル金額が1万円以上にな�
 
 # リストのアイテム数がスクロールするほど多くない時にマウスのスクロールを検知する
 
-![アイテム数が少なくてスクロールを検知できない](../images/df9890bedd8074759234cd65.png)
+![アイテム数が少なくてスクロールを検知できない](/images/df9890bedd8074759234cd65.png)
 
 *アイテム数が少なくてスクロールを検知できない*
 

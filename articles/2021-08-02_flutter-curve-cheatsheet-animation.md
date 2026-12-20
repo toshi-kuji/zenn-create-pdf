@@ -3,9 +3,9 @@ title: "【Flutter】Curveのチートシートアプリを作ってみた - Exp
 emoji: "🎬"
 type: "tech"
 topics: ["flutter", "dart", "animation"]
-published: true
+published: false
+published_at: "2021-08-02 04:43"
 # original_url: https://zenn.dev/inari_sushio/articles/620b436122cd03
-# published_at: 2021-08-02T04:43:36.190+09:00
 # updated_at: 2021-08-10T12:35:33.121+09:00
 # liked_count_snapshot: 24
 # wayback_url: https://web.archive.org/web/20260121223850id_/https://zenn.dev/inari_sushio/articles/620b436122cd03
@@ -22,7 +22,7 @@ published: true
 
 FlutterでAnimationを導入するときにお世話になるCurveは41種類もあり、どれを使えばどういう動きが実現できるのか、いまいちわからないときがあります。そこで学習がてら全てのCurveアニメーションの動き方をパッと見で把握できるアプリを作ってみることにしました。
 
-![完成イメージ](../images/958a3ac5ae59337102d84c61.gif)
+![完成イメージ](/images/958a3ac5ae59337102d84c61.gif)
 
 *完成イメージ*
 

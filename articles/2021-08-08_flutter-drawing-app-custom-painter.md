@@ -3,9 +3,9 @@ title: "【Flutter】お絵描きアプリを作ってみた - InheritedNotifier
 emoji: "🎨"
 type: "tech"
 topics: ["flutter", "dart"]
-published: true
+published: false
+published_at: "2021-08-08 17:53"
 # original_url: https://zenn.dev/inari_sushio/articles/9643f20ebff29d
-# published_at: 2021-08-08T17:53:42.284+09:00
 # updated_at: 2021-08-10T15:19:32.229+09:00
 # liked_count_snapshot: 24
 # wayback_url: https://web.archive.org/web/20260410205554id_/https://zenn.dev/inari_sushio/articles/9643f20ebff29d
@@ -18,7 +18,7 @@ published: true
 - 記事内で省略している Material import を行う場合は、`package:flutter/material.dart`（3.50 で非推奨）ではなく **`package:material_ui/material_ui.dart`**（`material_ui: ^1.14.0`）を使用してください。
 :::
 
-![完成イメージ](../images/a4780df2d240e0e4e1bc8163.png)
+![完成イメージ](/images/a4780df2d240e0e4e1bc8163.png)
 
 *完成イメージ*
 

@@ -3,9 +3,9 @@ title: "Surface で Flutter のソースコードを読むと最高だった話"
 emoji: "🏄‍♀️"
 type: "idea"
 topics: ["flutter", "windows"]
-published: true
+published: false
+published_at: "2022-02-12 15:13"
 # original_url: https://zenn.dev/inari_sushio/articles/2b7fef63917f5f
-# published_at: 2022-02-12T15:13:47.915+09:00
 # updated_at: 2022-02-12T16:14:17.243+09:00
 # liked_count_snapshot: 40
 # wayback_url: https://web.archive.org/web/20250826031133id_/https://zenn.dev/inari_sushio/articles/2b7fef63917f5f
@@ -17,7 +17,7 @@ published: true
 本記事は 2022年2月公開のエッセイ（Surface でのソースコード閲覧体験記）のため、本文は当時の内容のまま保持しています。
 :::
 
-![ソース読め](../images/3b24f414b416-20220212.png)
+![ソース読め](/images/3b24f414b416-20220212.png)
 
 *と自分にいつも言い聞かせてます*
 
@@ -47,7 +47,7 @@ Flutterのソースコードは各クラス、メソッド等に逐一丁寧な�
 
 しかし画面が小さい...
 
-![スマフォ](../images/83e035597757-20220212.jpg)
+![スマフォ](/images/83e035597757-20220212.jpg)
 
 *https://cs.opensource.google/flutter*
 
@@ -71,7 +71,7 @@ VS Code の PWA 版である [VSCode.dev](https://vscode.dev/) も試しまし�
 
 でも大きな問題が一つ。。
 
-![VSCode.dev](../images/2846e1308c25-20220212.jpg)
+![VSCode.dev](/images/2846e1308c25-20220212.jpg)
 
 それは VS Code 自体がコードを読むためのツールではなくコードを書くためのツールなので、スクロールする度にエディタ部分にフォーカスされてしまい、上記のようにキーボードがぴょこぴょこ出てきます。
 
@@ -91,7 +91,7 @@ VS Code の PWA 版である [VSCode.dev](https://vscode.dev/) も試しまし�
 
 画面と目の間に必ずキーボードの分だけ距離があるので、なんというか、直接読んでる感じがしません。
 
-![画面が遠い](../images/63a328953e64-20220212.jpg)
+![画面が遠い](/images/63a328953e64-20220212.jpg)
 
 *と、遠い...*
 
@@ -145,13 +145,13 @@ Surface Go 3 の場合は、物理キーボードのタイプカバーなしで�
 
 多くのタブレットやスマホと同じく縦表示にも対応しているので、コードが先まで見通せてとても読みやすいです。
 
-![Surfaceを縦表示](../images/a31ce8dbeb24-20220212.jpg)
+![Surfaceを縦表示](/images/a31ce8dbeb24-20220212.jpg)
 
 ##### 自立する
 
 カバーなしでも本体が自立するため、手が疲れたらテーブルに置いてコードリーディングを続けることができます。
 
-![Surfaceのスタンド](../images/af9fc9dbf978-20220212.jpg)
+![Surfaceのスタンド](/images/af9fc9dbf978-20220212.jpg)
 
 このスタンドは180度近くまで展開できるので、机に本を置いて読むようにコードリーディングすることも可能です。
 
@@ -181,7 +181,7 @@ Flutter SDK を入れているので、VS Code の左ペインのアイコンメ
 
 もはやコードリーディングと関係がなくなってきていますが...
 
-![Windowsデスクトップアプリのデバッグ](../images/9d9f03f16cda-20220212.jpg)
+![Windowsデスクトップアプリのデバッグ](/images/9d9f03f16cda-20220212.jpg)
 
 *Windowsデスクトップアプリのデバッグ*
 

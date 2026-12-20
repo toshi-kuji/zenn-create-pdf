@@ -3,15 +3,15 @@ title: "ピュアDart / Flutter で Excel ファイルを生成・保存する"
 emoji: "🦖"
 type: "tech"
 topics: ["flutter", "dart"]
-published: true
+published: false
+published_at: "2021-10-24 23:04"
 # original_url: https://zenn.dev/inari_sushio/articles/5e87bfdcda338e
-# published_at: 2021-10-24T23:04:15.593+09:00
 # updated_at: 2021-10-24T23:33:01.583+09:00
 # liked_count_snapshot: 8
 # wayback_url: https://web.archive.org/web/20260116122717id_/https://zenn.dev/inari_sushio/articles/5e87bfdcda338e
 ---
 
-![エクセルの写真](../images/0d588097b00ecbbfb43c98e1.jpg)
+![エクセルの写真](/images/0d588097b00ecbbfb43c98e1.jpg)
 
 *photo from [Unsplash/@impelling](https://unsplash.com/@impelling)*
 
@@ -25,7 +25,7 @@ published: true
 
 [excel_plus ライブラリ](https://pub.dev/packages/excel_plus)（旧 `excel` のドロップイン後継・Web/Wasm 対応のピュア Dart パッケージ）と [path_provider ライブラリ](https://pub.dev/packages/path_provider) を使用してエクセルファイルを生成・保存する方法です。
 
-![](../images/19067fb43dd13058827fb3a3.gif)
+![](/images/19067fb43dd13058827fb3a3.gif)
 
 *エクセルファイルの生成（画像は公開当時の `excel` での動作イメージ）*
 
@@ -193,7 +193,7 @@ Web以外でも対応させる場合は、ファイル保存の処理に使う�
 </plist>
 ```
 
-![](../images/8d64a003036749108a353f41.png)
+![](/images/8d64a003036749108a353f41.png)
 
 *ファイルアプリ*
 

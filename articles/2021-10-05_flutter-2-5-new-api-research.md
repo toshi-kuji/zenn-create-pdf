@@ -3,9 +3,9 @@ title: "Flutter 2.5リリース周りのAPIを研究してみる"
 emoji: "🍗"
 type: "tech"
 topics: ["flutter", "dart"]
-published: true
+published: false
+published_at: "2021-10-05 00:05"
 # original_url: https://zenn.dev/inari_sushio/articles/a65da631a5c6da
-# published_at: 2021-10-05T00:05:40.845+09:00
 # updated_at: 2021-10-05T17:23:29.954+09:00
 # liked_count_snapshot: 13
 # wayback_url: https://web.archive.org/web/20251114091711id_/https://zenn.dev/inari_sushio/articles/a65da631a5c6da
@@ -17,7 +17,7 @@ published: true
 本記事は Flutter 2.5 時点の新 API を調査した記事ですが、その後の破壊的変更（`MaterialState` → `WidgetState`、`textTheme.headline5` → `headlineSmall`、`ThemeData.errorColor` → `colorScheme.error`、`package:flutter/material.dart` → `package:material_ui/material_ui.dart` / `material_ui: ^1.14.0`）に合わせてコード例を更新しています。
 :::
 
-![Dashatar生成画像](../images/107f227ae7bd52f0c8be8462.png)
+![Dashatar生成画像](/images/107f227ae7bd52f0c8be8462.png)
 
 *Dashatarで作成したDASHくん🍗  https://dashatar-dev.web.app/*
 
@@ -31,7 +31,7 @@ published: true
 
 # 【画面1】FloatingActionButton
 
-![FloatingActionButton](../images/b81a977c3f1e94a73b775196.png)
+![FloatingActionButton](/images/b81a977c3f1e94a73b775196.png)
 
 Flutter 2.5から .small と .large のコンストラクタが増えました。またそれに伴って[FloatingActionButtonThemeData](https://api.flutter.dev/flutter/material/FloatingActionButtonThemeData-class.html)にいくつかプロパティが追加されているようです。
 
@@ -54,7 +54,7 @@ Flutter 2.5から .small と .large のコンストラクタが増えました�
 
 # 【画面2】WidgetState.scrolledUnder（旧 MaterialState.scrolledUnder）
 
-![scrolledUnder](../images/78f659363b7730b4d07c1e6f.gif)
+![scrolledUnder](/images/78f659363b7730b4d07c1e6f.gif)
 
 Flutter 2.5 で `MaterialState.scrolledUnder` として追加され、Flutter 3.22 以降で汎用の **`WidgetState.scrolledUnder`** へ移行しました。
 
@@ -75,7 +75,7 @@ Flutter 2.5 で `MaterialState.scrolledUnder` として追加され、Flutter 3.
 
 # 【画面3】ScrollMetricsNotification
 
-![ScrollMetricsNotification](../images/573cf883b744535c5bf1b4e3.gif)
+![ScrollMetricsNotification](/images/573cf883b744535c5bf1b4e3.gif)
 
 Notification系のクラスに[ScrollMetricsNotification](https://api.flutter.dev/flutter/widgets/ScrollMetricsNotification-class.html)が加わりました。[ScrollNotification](https://api.flutter.dev/flutter/widgets/ScrollNotification-class.html)との違いは、前者がユーザーがスクロール動作を行うごとに関連指標を通知してくれるのに対して、後者はユーザーのスクロール動作以外（リストアイテムの追加、ウィンドウサイズの変更等）のそれを通知してくれます。
 
@@ -124,7 +124,7 @@ class _ScrollMetricsPageState extends State<ScrollMetricsPage> {
 
 [MaterialBanner](https://api.flutter.dev/flutter/material/MaterialBanner-class.html)の関連メソッド（[showMaterialBanner](https://api.flutter.dev/flutter/material/ScaffoldMessengerState/showMaterialBanner.html)ほか）がScaffoldMessengerStateに追加されました。
 
-![showMaterialBanner](../images/9244030349ba428adf95b7a0.png)
+![showMaterialBanner](/images/9244030349ba428adf95b7a0.png)
 
 同じようなメソッドに以前からshowSnackBarがありますが、Materialにおける[Banner](https://material.io/components/banners)と
 
@@ -187,7 +187,7 @@ class _ScrollMetricsPageState extends State<ScrollMetricsPage> {
 
 # 【画面5】テキスト編集時のキー動作のoverride
 
-![テキスト編集時のキー動作変更](../images/90976a86f2f93a6cc3ffb664.gif)
+![テキスト編集時のキー動作変更](/images/90976a86f2f93a6cc3ffb664.gif)
 
 テキスト編集時のキー動作が変更できるようになりました。テキスト編集周りの仕組みを改修してFlutterの柔軟性を上げるという計画の一環？のようです。
 
@@ -287,7 +287,7 @@ https://flutter.dev/docs/development/ui/advanced/actions_and_shortcuts
 
 # 【画面6】Androidフルスクリーンモード
 
-![immersiveSticky](../images/1c00442f0f917ef6db38b709.gif)
+![immersiveSticky](/images/1c00442f0f917ef6db38b709.gif)
 
 *SystemUiMode.immersiveSticky*
 
