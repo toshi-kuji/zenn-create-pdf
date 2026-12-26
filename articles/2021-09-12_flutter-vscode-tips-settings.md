@@ -3,7 +3,7 @@ title: "【Flutter】VSCodeでの開発が便利👍になる機能、設定ま�
 emoji: "🥰"
 type: "tech"
 topics: ["flutter", "dart"]
-published: false
+published: true
 published_at: "2021-09-12 14:58"
 # original_url: https://zenn.dev/inari_sushio/articles/0f4c606c8340ee
 # updated_at: 2022-06-04T18:43:45.419+09:00
